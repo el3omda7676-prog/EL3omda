@@ -1,0 +1,318 @@
+<!DOCTYPE html>     
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EL3OMDA</title>
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      direction: ltr;
+      /* خلفية تظهر الجزء النصفي الأوسط عمودياً */
+      background: url('myphoto.jpg') center center/auto 200% no-repeat fixed;
+      position: relative;
+      color: white;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: inherit;
+      filter: blur(1.5px);
+      transform: scale(1.1);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0,0,0,0.3);
+      z-index: -1;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    main {
+      max-width: 400px;
+      width: 90vw;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out;
+      will-change: transform;
+      background: rgba(0,0,0,0.3);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 0 30px rgba(255 255 255 / 0.2);
+      cursor: grab;
+      user-select: none;
+    }
+
+    /* أنيميشن ظهور 3D تدريجي */
+    @keyframes fadeInDown3D {
+      0% {
+        opacity: 0;
+        transform: translateY(-40px) rotateX(30deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+      }
+    }
+
+    img.profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      box-shadow: 0 0 15px rgba(255 255 255 / 0.3);
+      backface-visibility: visible;
+      transform-style: preserve-3d;
+      animation: fadeInDown3D 1s ease forwards;
+      animation-delay: 0s;
+      opacity: 0;
+    }
+
+    h1.fade-in {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      backface-visibility: visible;
+      transform-style: preserve-3d;
+      animation: fadeInDown3D 1s ease forwards;
+      animation-delay: 0.6s;
+      opacity: 0;
+    }
+
+    nav.social-buttons.fade-in {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      backface-visibility: visible;
+      transform-style: preserve-3d;
+      animation: fadeInDown3D 1s ease forwards;
+      animation-delay: 1.2s;
+      opacity: 0;
+    }
+
+    nav.social-buttons a {
+      flex: 1 1 40%;
+      max-width: 140px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: white;
+      background-color: black;
+      border: 2px solid white;
+      transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.3s ease;
+      user-select: none;
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+      will-change: transform, background-color, color, box-shadow;
+      cursor: pointer;
+      position: relative;
+      z-index: 0;
+    }
+
+    nav.social-buttons a:hover,
+    nav.social-buttons a:focus {
+      background-color: #00fff7;
+      color: black;
+      outline: none;
+      transform: translateZ(20px) translateY(-8px) scale(1.1);
+      box-shadow:
+        0 10px 20px rgba(0, 255, 255, 0.7),
+        0 0 15px rgba(0, 255, 255, 0.8);
+      border-color: #00fff7;
+      z-index: 10;
+    }
+
+    nav.social-buttons a svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: filter 0.3s ease;
+      filter: drop-shadow(0 0 1.5px white);
+    }
+
+    /* زيادة وضوح شعارات فيسبوك وتيك توك */
+    nav.social-buttons a[aria-label="Facebook"] svg {
+      fill: #1877F2;
+      filter: drop-shadow(0 0 4px white);
+    }
+    nav.social-buttons a[aria-label="Facebook"]:hover svg,
+    nav.social-buttons a[aria-label="Facebook"]:focus svg {
+      filter: drop-shadow(0 0 8px #00fff7);
+    }
+
+    nav.social-buttons a[aria-label="TikTok"] svg {
+      fill: #69C9D0;
+      filter: drop-shadow(0 0 4px white);
+    }
+    nav.social-buttons a[aria-label="TikTok"]:hover svg,
+    nav.social-buttons a[aria-label="TikTok"]:focus svg {
+      filter: drop-shadow(0 0 8px #00fff7);
+    }
+
+    nav.social-buttons a:hover svg,
+    nav.social-buttons a:focus svg {
+      filter: drop-shadow(0 0 5px #00fff7);
+    }
+
+    .subtitle.fade-in {
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: #ddd;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      opacity: 0;
+      animation: fadeInDown3D 1s ease forwards;
+      animation-delay: 1.8s;
+      backface-visibility: visible;
+      transform-style: preserve-3d;
+    }
+
+    @media (max-width: 400px) {
+      img.profile-pic {
+        width: 120px;
+        height: 120px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      nav.social-buttons a {
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="main-content" aria-label="Profile card">
+    <img src="myphoto.jpg" alt="Photo of Ahmed Emad" class="profile-pic fade-in" />
+    <h1 class="fade-in">EL3OMDA</h1>
+    <nav class="social-buttons fade-in" aria-label="Social media links">
+      <a href="https://wa.me/201270571339" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M20.52 3.48A11.94 11.94 0 0012 0C5.373 0 0 5.373 0 12a11.94 11.94 0 001.64 6.04L0 24l5.96-1.56A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12 0-3.2-1.25-6.2-3.48-8.52zm-8.52 17.04a8.1 8.1 0 01-4.36-1.28l-.31-.19-3.54.93.94-3.45-.2-.32a8.1 8.1 0 1110.5 4.3zm4.5-5.7c-.25-.13-1.48-.73-1.7-.81-.22-.08-.38-.13-.54.13-.16.25-.62.81-.76.98-.14.16-.28.18-.52.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.015-.38.11-.5.11-.11.25-.28.38-.42.13-.14.17-.25.25-.42.08-.16.04-.31-.02-.44-.06-.13-.54-1.3-.74-1.78-.2-.47-.4-.41-.54-.42-.14-.01-.31-.01-.48-.01-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 .001 1.18.86 2.32.98 2.48.13.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.15 1.53.09.47-.07 1.48-.6 1.69-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.16-.47-.29z"/>
+        </svg>
+        WhatsApp
+      </a>
+      <a href="https://www.instagram.com/el3oomda8?igsh=MTRwcHhzMHZrN3ZveA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="#E4405F" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5a3.75 3.75 0 003.75-3.75v-8.5A3.75 3.75 0 0016.25 4h-8.5zm8.75 1.5a1 1 0 110 2 1 1 0 010-2zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/>
+        </svg>
+        Instagram
+      </a>
+      <a href="https://www.tiktok.com/@ahmed33emad?_t=ZS-8zhQipAesc5&_r=1" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" fill="#69C9D0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M9.75 2v12.75a3.75 3.75 0 11-3.75-3.75v-3.75a7.5 7.5 0 007.5 7.5h3.75v-3.75a7.5 7.5 0 01-7.5-7.5z"/>
+        </svg>
+        TikTok
+      </a>
+      <a href="https://www.facebook.com/ahmed.emad.195526?mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M22 12a10 10 0 10-11.5 9.87v-6.98h-2.2v-2.9h2.2v-2.2c0-2.17 1.3-3.37 3.3-3.37.96 0 1.96.17 1.96.17v2.15h-1.1c-1.08 0-1.42.67-1.42 1.36v1.9h2.42l-.39 2.9h-2.03v6.98A10 10 0 0022 12z"/>
+        </svg>
+        Facebook
+      </a>
+    </nav>
+    <p class="subtitle fade-in">Software Engineer</p>
+  </main>
+
+  <script>
+    const main = document.getElementById('main-content');
+    const profilePic = main.querySelector('img.profile-pic');
+    const heading = main.querySelector('h1');
+    const socialNav = main.querySelector('nav.social-buttons');
+    const subtitle = main.querySelector('.subtitle');
+
+    let animationFrameId = null;
+    let isPointerOnButton = false;
+
+    socialNav.addEventListener('mouseenter', () => {
+      isPointerOnButton = true;
+      resetMainTransform();
+    });
+    socialNav.addEventListener('mouseleave', () => {
+      isPointerOnButton = false;
+    });
+
+    function resetMainTransform() {
+      main.style.transform = `rotateX(0deg) rotateY(0deg)`;
+      profilePic.style.transform = `translateZ(0)`;
+      heading.style.transform = `translateZ(0)`;
+      socialNav.style.transform = `translateZ(0)`;
+      subtitle.style.transform = `translateZ(0)`;
+    }
+
+    main.addEventListener('mousemove', (e) => {
+      if (isPointerOnButton) return;
+
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+      animationFrameId = requestAnimationFrame(() => {
+        const rect = main.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const moveX = (x - centerX) / centerX;
+        const moveY = (y - centerY) / centerY;
+
+        const rotateX = moveY * 10;
+        const rotateY = moveX * 10;
+        main.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg)`;
+
+        profilePic.style.transform = `translateZ(40px)`;
+        heading.style.transform = `translateZ(30px)`;
+        socialNav.style.transform = `translateZ(20px)`;
+        subtitle.style.transform = `translateZ(10px)`;
+      });
+    });
+
+    main.addEventListener('mouseleave', () => {
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      resetMainTransform();
+    });
+  </script>
+</body>
+</html>
